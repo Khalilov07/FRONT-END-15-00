@@ -1,23 +1,24 @@
-import React from "react";
-
 const CourseItem = (props) => {
-  console.log(props.title);
+
 
   return (
     <div>
-      <div className="courseItem">
+      <div className="courseItem" style={{ background: props.status == "finish" ? "green" : "red" }}>
 
         <div className="courseLeft">
           <h2>Title: {props.title} </h2>
           <p>Duration: {props.duration}</p>
           <p>Description: {props.descr}</p>
+          <p>Time: {props.time}</p>
+          <button className="courseBtn">Подробнее</button>
         </div>
 
         <div className="courseRight">
-          <img src="" alt="" />
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRRlRk9o_v9Jf5awYOmb6El8vCcju9sMwhA6-jKJMMdJA&s=10" alt="" />
         </div>
         
       </div>
+      
     </div>
   );
 };

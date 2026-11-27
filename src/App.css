@@ -3,27 +3,77 @@
 }
 
 h1 {
-    color: #fff;
-    background-color: #000
+  color: #fff;
+  background-color: #000;
 }
 
 img {
-    border-radius: 50%;
+  border-radius: 50%;
 }
 
-.coursesList  {
-    gap: 10px;
-    display: flex;
-    margin: 10px 0;
-    color: #fff;
-}
-
-.coursesList div {
-    width: 200px;
-    height: 100px;
-    background: #000;
+.coursesList {
+  gap: 10px;
+  display: flex;
+  margin: 10px 50px;
+  color: #fff;
+  flex-wrap: wrap;
+  justify-content: space-between;
 }
 
 .courseItem {
-    border-radius: 15px;
+  width: 400px;
+  min-height: 100px;
+  margin: 10px;
+  padding: 10px;
+  background: #000;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.coursesList div img {
+  width: 100%;
+  border-radius: 10px;
+}
+
+.courseRight {
+  width: 50%;
+}
+
+.courseItem {
+  border-radius: 15px;
+}
+
+.courseBtn {
+  border: none;
+  padding: 10px 20px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+
+.headerWrapper {
+  display: flex;
+  align-items: center;
+  max-width: 1100px;
+  margin: 0 auto;
+  justify-content: space-between;
+}
+
+.headerList {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+
+.headerList a {
+  color: #000;
+}
+
+
+.headerLogo {
+  width: 100px;
+}
+
+.headerLogo img {
+  width: 100%;
 }
