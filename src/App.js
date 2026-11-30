@@ -1,5 +1,9 @@
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import CourseItem from "./components/CourseItem/CourseItem";
+import Header from "./components/Header/Header";
+import HomePage from "./pages/HomePage/HomePage";
+import ContactPage from "./pages/ContactPage/ContactPage";
 
 function App() {
   //             0     1      2
@@ -52,17 +56,21 @@ function App() {
   ];
 
   // == - не строгое неравенство ()
+
+  // npm i react-router-dom react-router
+  // spa - single page application
+
   // === - строгое
 
   // const getCourse = (courses) => {
   //   return courses.filter((course) => course.status == "unFinished");
   // };
 
-  const getCourse = ( newCourses ) => {
-    return newCourses.filter(course => course.status == "unFinished")
-  }
+  const getCourse = (newCourses) => {
+    return newCourses.filter((course) => course.status == "unFinished");
+  };
 
-  console.log(getCourse(courses))
+  console.log(getCourse(courses));
 
   // filter -
 
@@ -76,55 +84,17 @@ function App() {
 
   return (
     <div className="App">
-      <header className="header">
-        <div className="headerWrapper">
-          <div className="headerLogo">
-            <img
-              src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR82C52y5HRJAXyq6OdNfwM_pzrgkFjBbFKGnjDxmmTHJRxB9elTXErd98&s=10"
-              alt=""
-            />
-          </div>
+      <Header />
 
-          {/* маркированый список */}
-          <ul className="headerList">
-            <li>
-              <a href="">Home</a>
-            </li>
-            <li>
-              <a href="">Course</a>
-            </li>
-            <li>
-              <a href="">About Us</a>
-            </li>
-            <li>
-              <a href="">Contact</a>
-            </li>
-          </ul>
-        </div>
-      </header>
+      {/* porps = courses={course} - props это объект ( {} ) */}
 
-      <div className="coursesList">
-        {/* <h2 style={{ color: "pink" }}>
-          Boys:{" "}
-          {arrayMens.map((boy) => (
-            <h3>{boy}</h3>
-          ))}{" "}
-        </h2>
-        <h2>Girls:</h2> */}
+      <Routes>
+        <Route path="/" element={<HomePage courses={courses} />} />
+        <Route path="/contact" element={<ContactPage />} />
+        <Route path="/aboutUs" element={"ABOUT US"} />
+      </Routes>
 
-        {/* () => function - arrow function стрелочная функция */}
-
-        {courses.map(course => (
-          <CourseItem
-            key={course.id}
-            title={course.name}
-            duration={course.duration}
-            descr={course.descr}
-            time={course.time}
-            status={course.status}
-          />
-        ))}
-      </div>
+      {/* path - смотрит на адресную строку и с помощью element выдает вам нужную страницу */}
     </div>
   );
 }
