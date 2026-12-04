@@ -1,3 +1,5 @@
+import { Link } from "react-router-dom";
+
 const CourseItem = (props) => {
 
 
@@ -10,7 +12,7 @@ const CourseItem = (props) => {
           <p>Duration: {props.duration}</p>
           <p>Description: {props.descr}</p>
           <p>Time: {props.time}</p>
-          <button className="courseBtn">Подробнее</button>
+          <Link to={`/course/${props.id}`} className="courseBtn">Подробнее</Link>
         </div>
 
         <div className="courseRight">

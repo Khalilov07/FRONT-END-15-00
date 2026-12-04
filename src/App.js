@@ -4,6 +4,8 @@ import CourseItem from "./components/CourseItem/CourseItem";
 import Header from "./components/Header/Header";
 import HomePage from "./pages/HomePage/HomePage";
 import ContactPage from "./pages/ContactPage/ContactPage";
+import AboutPage from "./pages/AboutPage/AboutPage";
+import SingelPage from "./pages/SingelPage/SingelPage";
 
 function App() {
   //             0     1      2
@@ -91,7 +93,8 @@ function App() {
       <Routes>
         <Route path="/" element={<HomePage courses={courses} />} />
         <Route path="/contact" element={<ContactPage />} />
-        <Route path="/aboutUs" element={"ABOUT US"} />
+        <Route path="/aboutUs" element={<AboutPage />} />
+        <Route path="/course/:id" element={<SingelPage /> } />
       </Routes>
 
       {/* path - смотрит на адресную строку и с помощью element выдает вам нужную страницу */}

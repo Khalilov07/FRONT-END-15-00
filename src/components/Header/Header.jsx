@@ -16,7 +16,7 @@ const Header = () => {
         <ul className="headerList">
           <li>
             <Link to="/">Home</Link>
-          </li>
+          </li>  
           <li>
             <Link to="/contact">Contact</Link>
           </li>

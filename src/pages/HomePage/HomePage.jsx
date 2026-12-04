@@ -22,6 +22,7 @@ const HomePage = (props) => {
           descr={course.descr}
           time={course.time}
           status={course.status}
+          id={course.id}
         />
       ))}
     </div>
