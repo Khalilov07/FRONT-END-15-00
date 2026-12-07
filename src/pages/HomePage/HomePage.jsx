@@ -9,6 +9,14 @@ const HomePage = (props) => {
     axios.get("http://localhost:8080/courses").then((res) => console.log(res));
   }, []);
 
+  // GET - получает данные (fetch / axios)
+  // POST - отправляет данные
+  // DELETE - удаляет данные
+  // PUT - обновление данных полностью
+  // PATCH - обновление данных частично
+
+  // json-server - 
+
   return (
     <div className="coursesList">
       {/* перебираем courses и берем каждый элемент массива */}

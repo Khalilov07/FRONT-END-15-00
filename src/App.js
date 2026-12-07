@@ -6,6 +6,8 @@ import HomePage from "./pages/HomePage/HomePage";
 import ContactPage from "./pages/ContactPage/ContactPage";
 import AboutPage from "./pages/AboutPage/AboutPage";
 import SingelPage from "./pages/SingelPage/SingelPage";
+import axios from "axios";
+import { useEffect } from "react";
 
 function App() {
   //             0     1      2
@@ -74,7 +76,26 @@ function App() {
 
   console.log(getCourse(courses));
 
-  // filter -
+  // GET - получает данные (fetch / axios)
+  // POST - отправляет данные
+  // DELETE - удаляет данные
+  // PUT - обновление данных полностью
+  // PATCH - обновление данных частично
+
+  // fetch - встроенная функция которая позволяет делать http запросы на api
+
+  // http://localhost:8080/courses - api
+
+  // axios - спеицальная библиотека для выполнения http запросов
+
+  useEffect(() => {
+  }, []);
+  
+  axios.get("http://localhost:8080/courses")
+    .then((response) => console.log(response))
+
+  
+
 
   const numbers = [1, 3, 5, 8, 10, 20, 25, 30, 40, 50];
 
@@ -95,7 +116,7 @@ function App() {
         <Route path="/" element={<HomePage courses={courses} />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/aboutUs" element={<AboutPage />} />
-        <Route path="/course/:id" element={<SingelPage /> } />
+        <Route path="/course/:id" element={<SingelPage />} />
       </Routes>
 
       {/* path - смотрит на адресную строку и с помощью element выдает вам нужную страницу */}
