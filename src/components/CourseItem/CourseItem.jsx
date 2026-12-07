@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 
 const CourseItem = (props) => {
 
+  // console.log(props) - это объект с данными которые я передал из HomePage
 
   return (
     <div>

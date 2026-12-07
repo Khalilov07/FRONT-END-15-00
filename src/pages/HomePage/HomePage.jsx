@@ -1,19 +1,17 @@
-import React from "react";
+import React, { useEffect } from "react";
 import CourseItem from "../../components/CourseItem/CourseItem";
+import axios from "axios";
 
 const HomePage = (props) => {
+  // props - это данные из App.js
+
+  useEffect(() => {
+    axios.get("http://localhost:8080/courses").then((res) => console.log(res));
+  }, []);
+
   return (
     <div className="coursesList">
-      {/* <h2 style={{ color: "pink" }}>
-          Boys:{" "}
-          {arrayMens.map((boy) => (
-            <h3>{boy}</h3>
-          ))}{" "}
-        </h2>
-        <h2>Girls:</h2> */}
-
-      {/* () => function - arrow function стрелочная функция */}
-
+      {/* перебираем courses и берем каждый элемент массива */}
       {props.courses.map((course) => (
         <CourseItem
           key={course.id}
